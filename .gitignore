@@ -1,0 +1,15 @@
+# data (not redistributed; see README)
+*.csv
+*.csv.bz2
+*.bz2
+
+# generated outputs
+results/
+report_outputs/
+aim3_outputs/
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.venv/
