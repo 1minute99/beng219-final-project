@@ -12,6 +12,10 @@ Prediction in Cancer Cell Lines*.
 ## Data
 
 All input files are in this repository, next to the notebooks.
+- `model_list_20261013.csv`: Cell Model Passports source annotation file - Download list of all annotated models (931.57 kB)
+- `cell_expression_1var.zip`: King group GitHub source Gene Expression data
+- `GDSC_1_2_non_redundant_drug_responses.csv`: King group GitHub source Drug Response data
+These were downloaded from the Cell Model Passports page (https://cellmodelpassports.sanger.ac.uk/downloads) and/or the King Group GitHub repository https://github.com/abbiAR/-Strategic-Cell-Line-and-Compound-Selection-Using-Drug-Response-Profiles
 
 - `drug_response_labeled.csv`: GDSC drug response, −log10(IC50), 961 cell lines × 407 drugs
 - `cell_expression_labeled.csv`: Cell Model Passports RNA-seq expression, 806 cell lines × 7,999 genes
