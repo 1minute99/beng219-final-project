@@ -9,7 +9,7 @@ asks how much of that link sits at the tissue / cancer-type level.
 |---|---|---|---|
 | [`Aim1.ipynb`](Aim1.ipynb) | **Aim 1** | How much of drug response is explained by cancer type? | Missing-value check, exploratory PCA of the drug-response matrix, label-only predictors (lineage / tissue / cancer type) for all 407 drugs scored by 5-fold CV, repeated with 5 seeds |
 | [`Aim2.ipynb`](Aim2.ipynb) | **Aim 2** | Can gene expression predict response to gefitinib? | Training-mean baseline, EGFR only, cancer type only, ridge, LASSO, PCR and RBF-kernel SVR on the same 5 folds, hyperparameters tuned inside the training folds; feature stability, collinearity (VIF) and scale checks |
-| [`Aim3.ipynb`](Aim3.ipynb) | **Aim 3** | Does gene expression improve prediction beyond cancer type? | Cancer-type mean + ridge on the residual, variance-based feature selection (Experiment 1), leave-one-tissue-out generalisation (Experiment 2), within-tissue permutation, paired bootstrap comparisons and fold-seed robustness (Experiment 3) |
+| [`Aim3.ipynb`](Aim3.ipynb) | **Aim 3** | Does gene expression improve prediction beyond cancer type? | Cancer-type mean + ridge on the residual, variance-based feature selection (Experiment 1), leave-one-tissue-out generalisation (Experiment 2), within-tissue permutation, paired bootstrap comparisons and fold-seed robustness (Experiment 3), MSigDB Hallmark pathway scores as features with a random-gene-set control and a pre-specified EMT test (Experiment 4) |
 
 ## Main results
 
@@ -21,6 +21,10 @@ asks how much of that link sits at the tissue / cancer-type level.
 - **Aim 3.** Expression adds to cancer type (ridge vs cancer type only: ΔRMSE +0.030, 95% bootstrap CI +0.016 to
   +0.044, 5/5 folds), but adding the cancer-type label to ridge adds nothing. Variance-based gene selection did not
   improve ridge. Models transfer to most unseen solid tissues, but not to blood cancers.
+- **Aim 3, pathways.** 50 Hallmark pathway scores (R² = 0.162) did not beat cancer type alone (R² = 0.166), were
+  clearly worse than ridge on all genes (ΔRMSE +0.032, CI +0.022 to +0.043, 5/5 folds), and did not beat random gene
+  sets of the same sizes (p = 0.19). The pre-specified EMT score was associated with resistance even within cancer
+  type (ρ = −0.14, p = 0.001 against random 193-gene sets).
 
 ## Repository layout
 
@@ -31,6 +35,7 @@ asks how much of that link sits at the tissue / cancer-type level.
 ├── Aim3.ipynb                     # Aim 3 (expression beyond cancer type)
 ├── drug_response_labeled.csv      # data (see below)
 ├── cell_expression_labeled.csv    # data (see below)
+├── h.all.v2023.1.Hs.symbols.gmt   # MSigDB Hallmark gene sets (Aim 3, Experiment 4)
 └── README.md
 ```
 
@@ -53,16 +58,19 @@ in the source data.
   <https://www.cancerrxgene.org/> (Yang et al., *Nucleic Acids Res.* 2013; Iorio et al., *Cell* 2016).
 - Gene expression and cell-line annotations: Sanger Cell Model Passports, <https://cellmodelpassports.sanger.ac.uk/downloads>
   (van der Meer et al., *Nucleic Acids Res.* 2019).
+- Pathway gene sets (`h.all.v2023.1.Hs.symbols.gmt`): MSigDB Hallmark collection v2023.1, gene symbols,
+  <https://www.gsea-msigdb.org/gsea/msigdb/> (Liberzon et al., *Cell Systems* 2015), used in Aim 3, Experiment 4.
 - The processed tables (cell lines × drugs and cell lines × genes) are those released with Abdel-Rehim et al. (2025),
   *Advancing Drug Development Through Strategic Cell Line and Compound Selection Using Drug Response Profiles*.
   Labels were added by matching each line's `model_id` (SIDM…) to the Cell Model Passports model annotations.
 
 **Access terms.** All data are public and come from established, de-identified cancer cell lines. GDSC and Cell Model
-Passports data are free for academic research under the terms on their websites.
+Passports data are free for academic research under the terms on their websites. The Hallmark gene sets are used under the MSigDB
+license terms.
 
 **Where the files go.** The two CSVs are included next to the notebooks, which is where each notebook looks for them
-first (it also checks one level up, and accepts `.bz2`-compressed copies). Alternatively, set `DATA_DIR` at the top of the setup cell. In Google Colab, `Aim1.ipynb` and
-`Aim2.ipynb` can download the files from the team's Google Drive folder (requires access to that folder).
+first (it also checks one level up, and accepts `.bz2`-compressed copies). Alternatively, set `DATA_DIR` at the top of the setup cell. In Google Colab, all three notebooks
+can download the CSV files from the team's Google Drive folder (requires access to that folder).
 
 ## Software
 
@@ -89,6 +97,7 @@ Run the notebooks **in this order**, each from top to bottom:
 1. `Aim1.ipynb` — writes `results/aim1_r2_by_drug.csv`.
 2. `Aim2.ipynb` — the final summary figure reads the Aim 1 table above; everything else is independent.
 3. `Aim3.ipynb` — self-contained (reloads the data and re-creates the Aim 2 folds; section 7.1 reproduces Aim 2).
+   Experiment 4 also reads `h.all.v2023.1.Hs.symbols.gmt` from the data folder.
    Tables and figures are also saved to `report_outputs/`.
 
 From the command line:
