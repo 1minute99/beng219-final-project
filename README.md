@@ -18,7 +18,8 @@ All input files are in this repository, next to the notebooks.
 
 Sources: processed tables from Abdel-Rehim et al. (2026, King group GitHub), derived from
 [GDSC](https://www.cancerrxgene.org/) and [Cell Model Passports](https://cellmodelpassports.sanger.ac.uk/downloads);
-labels (`tissue`, `cancer_type`, `tissue_status`) from the Cell Model Passports annotation file; 
+labels (`tissue`, `cancer_type`, `tissue_status`) from the Cell Model Passports annotation file. Make sure to use the model list dated 20261013, also provided in case of update on the site
+
 Use the Cell Line Labeling.ipynb to generate the labeled versions, also provided in this repository for convenience
 - `drug_response_labeled.csv`: GDSC drug response, −log10(IC50), 961 cell lines × 407 drugs
 - `cell_expression_labeled.csv`: Cell Model Passports RNA-seq expression, 806 cell lines × 7,999 genes
