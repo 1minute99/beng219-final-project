@@ -26,16 +26,16 @@ asks how much of that link sits at the tissue / cancer-type level.
 
 ```
 .
-├── Aim1.ipynb          # data overview + Aim 1
-├── Aim2.ipynb          # Aim 2 (gefitinib, expression models)
-├── Aim3.ipynb          # Aim 3 (expression beyond cancer type)
-├── requirements.txt
-├── README.md
-├── results/            # created by Aim1.ipynb (Aim 1 table read by Aim2.ipynb)
-└── report_outputs/     # created by Aim3.ipynb (tables and figures)
+├── Aim1.ipynb                     # data overview + Aim 1
+├── Aim2.ipynb                     # Aim 2 (gefitinib, expression models)
+├── Aim3.ipynb                     # Aim 3 (expression beyond cancer type)
+├── drug_response_labeled.csv      # data (see below)
+├── cell_expression_labeled.csv    # data (see below)
+└── README.md
 ```
 
-The data files are **not** included in this repository (see below).
+Running the notebooks also creates `results/` (Aim 1 table read by Aim 2) and `report_outputs/` (Aim 3 tables and
+figures).
 
 ## Data
 
@@ -58,11 +58,10 @@ in the source data.
   Labels were added by matching each line's `model_id` (SIDM…) to the Cell Model Passports model annotations.
 
 **Access terms.** All data are public and come from established, de-identified cancer cell lines. GDSC and Cell Model
-Passports data are free for academic research under the terms on their websites. Because we do not hold
-redistribution rights, the CSV files are not committed here.
+Passports data are free for academic research under the terms on their websites.
 
-**Where to put the files.** Each notebook looks for the two CSVs (plain or `.bz2`-compressed) in the notebook's folder
-or one level up. Alternatively, set `DATA_DIR` at the top of the setup cell. In Google Colab, `Aim1.ipynb` and
+**Where the files go.** The two CSVs are included next to the notebooks, which is where each notebook looks for them
+first (it also checks one level up, and accepts `.bz2`-compressed copies). Alternatively, set `DATA_DIR` at the top of the setup cell. In Google Colab, `Aim1.ipynb` and
 `Aim2.ipynb` can download the files from the team's Google Drive folder (requires access to that folder).
 
 ## Software
@@ -80,7 +79,7 @@ Tested with:
 | jupyter (nbconvert / ipykernel) | 7.x / 6.x |
 
 ```bash
-pip install -r requirements.txt
+pip install numpy==2.0.2 pandas==2.3.3 scipy==1.13.1 scikit-learn==1.6.1 matplotlib==3.9.4 jupyter
 ```
 
 ## How to run
