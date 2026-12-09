@@ -15,7 +15,7 @@ All input files are in this repository, next to the notebooks.
 - `model_list_20261013.csv`: Cell Model Passports source annotation file - Download list of all annotated models (931.57 kB)
 - `cell_expression_1var.zip`: King group GitHub source Gene Expression data - 961 cell lines × 407 drugs
 - `GDSC_1_2_non_redundant_drug_responses.csv`: King group GitHub source Drug Response data - 806 cell lines × 7,999 genes
-Sources: processed tables from Abdel-Rehim et al. (2026, King group GitHub), derived from
+|Sources: processed tables from Abdel-Rehim et al. (2026, King group GitHub), derived from
 [GDSC](https://www.cancerrxgene.org/) and [Cell Model Passports](https://cellmodelpassports.sanger.ac.uk/downloads);
 labels (`tissue`, `cancer_type`, `tissue_status`) from the Cell Model Passports annotation file; 
 Use the Cell Line Labeling.ipynb to generate the labeled versions, also provided in this repository for convenience
